@@ -27,7 +27,7 @@ A full-stack web application that allows users to browse, buy, and review plants
 
 ## 🛠️ Technologies Used
 
-- **Frontend:** React, Tailwind CSS
+- **Frontend:** React, Tailwind CSS, TypeScript
 - **Backend:** Node.js, Express
 - **Database:** PostgreSQL
 - **Auth:** JWT + bcrypt
