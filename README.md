@@ -16,11 +16,6 @@ A full-stack web application that allows users to browse, buy, and review plants
 - 💬 Plant care chatbot
 - 🌟 Product ratings & user feedback
 
-## 🔐 Admin Login
-
-- **Email:** admin098@gmail.com  
-- **Password:** Admin@123
-
 ## Customer Login
 
  Sign up with your email & password
