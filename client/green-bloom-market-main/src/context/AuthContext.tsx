@@ -22,9 +22,14 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-// Admin credentials
-const ADMIN_EMAIL = 'admin098@gmail.com';
-const ADMIN_PASSWORD = 'Admin@123';
+// Admin login is off until both values are set in a private .env file (see .env.example)
+const ADMIN_EMAIL: string | undefined = import.meta.env.VITE_ADMIN_EMAIL;
+const ADMIN_PASSWORD_SHA256: string | undefined = import.meta.env.VITE_ADMIN_PASSWORD_SHA256;
+
+const sha256 = async (text: string) => {
+  const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(bytes), (byte) => byte.toString(16).padStart(2, '0')).join('');
+};
 
 export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
@@ -77,7 +82,8 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const login = async (email: string, password: string, role: 'user' | 'admin' = 'user'): Promise<boolean> => {
     // Check admin credentials
     if (role === 'admin') {
-      if (email === ADMIN_EMAIL && password === ADMIN_PASSWORD) {
+      if (!ADMIN_EMAIL || !ADMIN_PASSWORD_SHA256) return false;
+      if (email === ADMIN_EMAIL && (await sha256(password)) === ADMIN_PASSWORD_SHA256.toLowerCase()) {
         const adminUser: User = {
           id: 'admin-1',
           email: ADMIN_EMAIL,
